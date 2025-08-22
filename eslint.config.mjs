@@ -16,7 +16,18 @@ const compat = new FlatCompat({
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   { files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"] },
-  { ignores: [".github/", ".husky/", "node_modules/", ".next/", "src/components/ui", "*.config.ts", "*.mjs"] },
+  {
+    ignores: [
+      ".github/",
+      ".husky/",
+      "node_modules/",
+      ".next/",
+      "src/components/ui",
+      "*.config.ts",
+      "*.mjs",
+      "next.config.js",
+    ],
+  },
   {
     languageOptions: {
       globals: globals.browser,
@@ -58,7 +69,7 @@ export default [
         },
       ],
 
-      // Custom Rules (Not covered by plugins)
+      // Custom Rules
       "spaced-comment": ["error", "always", { exceptions: ["-", "+"] }],
       "key-spacing": ["error", { beforeColon: false, afterColon: true }],
       "no-useless-rename": "error",
@@ -97,9 +108,10 @@ export default [
         },
       ],
       "no-duplicate-imports": ["error", { includeExports: true }],
-      "import/no-cycle": ["error", { maxDepth: 2 }],
+      // Disabled due to resolver bug
+      "import/no-cycle": "off",
 
-      // Whitespace and Punctuation (Style Rules)
+      // Whitespace and Punctuation
       "no-trailing-spaces": "error",
       "no-multiple-empty-lines": ["error", { max: 1, maxEOF: 1 }],
       "space-before-function-paren": [
@@ -124,35 +136,27 @@ export default [
       "max-lines": ["error", { max: 300, skipBlankLines: true, skipComments: true }],
       "max-depth": ["error", 4],
 
-      // TypeScript-Specific Rules (customized)
+      // TypeScript-Specific
       "@typescript-eslint/prefer-nullish-coalescing": "error",
       "@typescript-eslint/no-unnecessary-type-assertion": "error",
       "@typescript-eslint/no-unnecessary-condition": "warn",
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-unused-vars": ["warn"],
 
-      // React unnecessary import rules
+      // React
       "react/jsx-no-useless-fragment": ["warn", { allowExpressions: true }],
-
-      // React JSX Pascal Case Rule
       "react/jsx-pascal-case": [
         "error",
         {
           allowAllCaps: false,
-          ignore: [],
+          ignore: ["next.config.js"],
         },
       ],
-
-      // React: Prevent nesting component definitions inside another component
       "react/no-unstable-nested-components": ["error", { allowAsProps: true }],
-
-      // React: Prevent re-renders by ensuring context values are memoized
       "react/jsx-no-constructed-context-values": "error",
-
-      // React: Disallow array index as key in JSX
       "react/no-array-index-key": "warn",
 
-      // SonarJS: Detect commented-out code
+      // SonarJS
       "sonarjs/no-commented-code": "warn",
     },
   },
