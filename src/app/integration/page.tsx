@@ -9,8 +9,65 @@ export default function IntegrationPage() {
 
   const handleConnect = () => {
     setLoading(true);
-    // 👉 Replace this with your actual n8n or backend OAuth start URL
-    window.location.href = "https://n8n.srv931089.hstgr.cloud/webhook/oauth-callback";
+
+    const clientId = "67d7ff62d208cdd5721d204b-melhvgg8"; // Your GHL Client ID
+    const redirectUri = "http://localhost:3000/integration/callback"; // Your callback page
+    const scope = [
+      "businesses.readonly",
+      "businesses.write",
+      "links.readonly",
+      "lc-email.readonly",
+      "links.write",
+      "locations.readonly",
+      "locations/customValues.readonly",
+      "locations/customValues.write",
+      "locations/customFields.readonly",
+      "locations/customFields.write",
+      "locations/tags.readonly",
+      "locations/tags.write",
+      "locations/templates.readonly",
+      "medias.readonly",
+      "medias.write",
+      "funnels/redirect.readonly",
+      "funnels/page.readonly",
+      "funnels/funnel.readonly",
+      "funnels/pagecount.readonly",
+      "funnels/redirect.write",
+      "oauth.write",
+      "oauth.readonly",
+      "saas/location.read",
+      "saas/location.write",
+      "socialplanner/oauth.readonly",
+      "socialplanner/oauth.write",
+      "socialplanner/post.readonly",
+      "socialplanner/post.write",
+      "socialplanner/account.readonly",
+      "socialplanner/account.write",
+      "socialplanner/csv.readonly",
+      "socialplanner/csv.write",
+      "socialplanner/category.readonly",
+      "socialplanner/tag.readonly",
+      "socialplanner/statistics.readonly",
+      "surveys.readonly",
+      "users.readonly",
+      "emails/builder.write",
+      "emails/builder.readonly",
+      "emails/schedule.readonly",
+      "blogs/post-update.write",
+      "blogs/check-slug.readonly",
+      "blogs/category.readonly",
+      "blogs/author.readonly",
+      "socialplanner/category.write",
+      "socialplanner/tag.write",
+      "blogs/posts.readonly",
+      "blogs/list.readonly",
+    ].join(" "); // GHL requires scopes as space-separated string
+
+    const oauthUrl = `https://www.gohighlevel.com/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(
+      redirectUri,
+    )}&response_type=code&scope=${encodeURIComponent(scope)}`;
+
+    window.location.href = oauthUrl; // Redirect to GHL OAuth
   };
 
   return (
@@ -19,8 +76,8 @@ export default function IntegrationPage() {
       <div className="w-full max-w-md rounded-2xl bg-white p-10 text-center shadow-2xl">
         <h1 className="mb-4 text-4xl font-extrabold text-indigo-700">Integrations</h1>
         <p className="mb-8 text-gray-600">
-          Connect your account with <span className="font-semibold">GoHighLevel</span>
-          to start syncing your projects and automations.
+          Connect your account with <span className="font-semibold">GoHighLevel</span> to start syncing your projects
+          and automations.
         </p>
 
         {/* Button */}
