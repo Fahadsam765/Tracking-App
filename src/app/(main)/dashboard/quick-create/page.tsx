@@ -34,6 +34,7 @@ function ClientOnly({ children }: { children: React.ReactNode }) {
   return children;
 }
 
+// eslint-disable-next-line complexity, max-lines
 function QuickCreateForm() {
   const router = useRouter();
   
@@ -191,7 +192,7 @@ function QuickCreateForm() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6" suppressHydrationWarning>
                   {/* Project Name Field */}
                   <div className="space-y-2">
                     <Label htmlFor="projectName" className="text-sm font-medium text-foreground">

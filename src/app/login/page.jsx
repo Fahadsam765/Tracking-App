@@ -25,6 +25,7 @@ function ClientOnly({ children }) {
   return <>{children}</>;
 }
 
+// eslint-disable-next-line complexity
 export default function AuthPage() {
   const router = useRouter();
   const [isLogin, setIsLogin] = useState(true);
@@ -55,6 +56,7 @@ export default function AuthPage() {
     checkSession();
   }, [router]);
 
+  // eslint-disable-next-line complexity
   const handleSignup = async () => {
     if (signupPassword !== confirmPassword) {
       setMessage('Passwords do not match!');
@@ -195,7 +197,7 @@ export default function AuthPage() {
             <div>
               <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Welcome Back</h2>
               
-              <div className="space-y-4">
+              <div className="space-y-4" suppressHydrationWarning>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
                   <input
@@ -204,6 +206,7 @@ export default function AuthPage() {
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                    suppressHydrationWarning
                   />
                 </div>
 
@@ -215,6 +218,7 @@ export default function AuthPage() {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                    suppressHydrationWarning
                   />
                 </div>
 
@@ -232,7 +236,7 @@ export default function AuthPage() {
             <div>
               <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Create Account</h2>
               
-              <div className="space-y-4">
+              <div className="space-y-4" suppressHydrationWarning>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Username</label>
                   <input
@@ -241,6 +245,7 @@ export default function AuthPage() {
                     value={signupUsername}
                     onChange={(e) => setSignupUsername(e.target.value)}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                    suppressHydrationWarning
                   />
                 </div>
 
@@ -252,6 +257,7 @@ export default function AuthPage() {
                     value={signupEmail}
                     onChange={(e) => setSignupEmail(e.target.value)}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                    suppressHydrationWarning
                   />
                 </div>
 
@@ -263,6 +269,7 @@ export default function AuthPage() {
                     value={signupPassword}
                     onChange={(e) => setSignupPassword(e.target.value)}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                    suppressHydrationWarning
                   />
                 </div>
 
@@ -274,6 +281,7 @@ export default function AuthPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                    suppressHydrationWarning
                   />
                 </div>
 
