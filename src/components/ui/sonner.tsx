@@ -1,14 +1,14 @@
 "use client"
 
-import { useTheme } from "next-themes"
 import { Toaster as Sonner, ToasterProps } from "sonner"
+import { usePreferencesStore } from "@/stores/preferences/preferences-provider"
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
+  const themeMode = usePreferencesStore((s) => s.themeMode)
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme={themeMode as ToasterProps["theme"]}
       className="toaster group"
       style={
         {

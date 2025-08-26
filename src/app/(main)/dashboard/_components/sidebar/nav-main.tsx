@@ -65,6 +65,11 @@ const NavItemExpanded = ({
               aria-disabled={item.comingSoon}
               isActive={isActive(item.url)}
               tooltip={item.title}
+              className={`${
+                isActive(item.url) 
+                  ? "!bg-primary !text-primary-foreground" 
+                  : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+              }`}
             >
               <Link href={item.url} target={item.newTab ? "_blank" : undefined}>
                 {item.icon && <item.icon />}
@@ -111,6 +116,11 @@ const NavItemCollapsed = ({
             disabled={item.comingSoon}
             tooltip={item.title}
             isActive={isActive(item.url, item.subItems)}
+            className={`${
+              isActive(item.url, item.subItems) 
+                ? "!bg-primary !text-primary-foreground" 
+                : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            }`}
           >
             {item.icon && <item.icon />}
             <span>{item.title}</span>
@@ -158,34 +168,40 @@ export function NavMain({ items }: NavMainProps) {
 
   return (
     <>
-      <SidebarGroup>
-        <SidebarGroupContent className="flex flex-col gap-2">
-          <SidebarMenu>
-            <SidebarMenuItem className="flex items-center gap-2">
-              <SidebarMenuButton
-                tooltip="Quick Create"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear"
-              >
-                <PlusCircleIcon />
-                <span>Quick Create</span>
-              </SidebarMenuButton>
-              <Button
-                size="icon"
-                className="h-9 w-9 shrink-0 group-data-[collapsible=icon]:opacity-0"
-                variant="outline"
-              >
-                <MailIcon />
-                <span className="sr-only">Inbox</span>
-              </Button>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarGroup>
       {items.map((group) => (
         <SidebarGroup key={group.id}>
           {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
           <SidebarGroupContent className="flex flex-col gap-2">
             <SidebarMenu>
+              {/* Quick Create Button - Added at the top of each group */}
+              {group.id === 1 && (
+                <SidebarMenuItem className="flex items-center gap-2">
+                  <SidebarMenuButton
+                    asChild
+                    tooltip="Quick Create"
+                    isActive={path === "/dashboard/quick-create"}
+                    className={`min-w-8 duration-200 ease-linear ${
+                      path === "/dashboard/quick-create" 
+                        ? "!bg-primary !text-primary-foreground" 
+                        : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    }`}
+                  >
+                    <Link href="/dashboard/quick-create">
+                      <PlusCircleIcon />
+                      <span>Quick Create</span>
+                    </Link>
+                  </SidebarMenuButton>
+                  <Button
+                    size="icon"
+                    className="h-9 w-9 shrink-0 group-data-[collapsible=icon]:opacity-0"
+                    variant="outline"
+                  >
+                    <MailIcon />
+                    <span className="sr-only">Inbox</span>
+                  </Button>
+                </SidebarMenuItem>
+              )}
+              
               {group.items.map((item) => {
                 if (state === "collapsed" && !isMobile) {
                   // If no subItems, just render the button as a link
@@ -197,6 +213,11 @@ export function NavMain({ items }: NavMainProps) {
                           aria-disabled={item.comingSoon}
                           tooltip={item.title}
                           isActive={isItemActive(item.url)}
+                          className={`${
+                            isItemActive(item.url) 
+                              ? "!bg-primary !text-primary-foreground" 
+                              : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                          }`}
                         >
                           <Link href={item.url} target={item.newTab ? "_blank" : undefined}>
                             {item.icon && <item.icon />}
